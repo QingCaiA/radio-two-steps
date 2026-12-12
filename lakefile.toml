@@ -1,0 +1,6 @@
+name = "Radio"
+version = "1.0.0"
+defaultTargets = ["Radio"]
+
+[[lean_lib]]
+name = "Radio"

@@ -1,0 +1,106 @@
+$ lake env lean Statements.lean
+Radio.bezout {a b : Int} (h : a.gcd b = 1) : ∃ u v, a * u + b * v = 1
+'Radio.bezout' depends on axioms: [propext, Quot.sound]
+Radio.labelsGrid.{u} {V : Type u} {E : V → V → Prop} {p : Int → Int → V} (h : Radio.Cover E p) (f : V → Int) :
+  Radio.Labels E 6 f ↔ Radio.Grid fun i j => f (p i j)
+'Radio.labelsGrid' does not depend on any axioms
+Radio.coverCriterion.{u} {V : Type u} {E : V → V → Prop} {p : Int → Int → V} (h : Radio.Cover E p) :
+  (∃ f, Radio.Labels E 6 f) ↔
+    ∃ s t, Radio.Slopes s t ∧ ∀ (i j x y : Int), p i j = p x y → (s * i + t * j) % 7 = (s * x + t * y) % 7
+'Radio.coverCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.cyclicLift {a b p k : Int} (ha : 0 < a) (hab : a < b) (hp : 2 * b < p) :
+  (∃ f, Radio.Labels (Radio.Circulant a b p) k f) ↔ ∃ f, Radio.Labels (Radio.Edge a b) k f ∧ Radio.Period p f
+'Radio.cyclicLift' depends on axioms: [propext, Quot.sound]
+Radio.circulantSix {a b p : Int} (ha : 0 < a) (hab : a < b) (hp : 2 * b < p) :
+  ((∃ f, Radio.Labels (Radio.Circulant a b p) 6 f) ∧
+      ∀ (k : Int) (f : Radio.Vertex p → Int), Radio.Labels (Radio.Circulant a b p) k f → 6 ≤ k) ↔
+    Radio.ReducedGood a b ∧ p / ↑((↑(a.gcd b)).gcd p) % 7 = 0
+'Radio.circulantSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.graphIff {a b k : Int} (ha : 0 < a) (hab : a < b) (f : Int → Int) :
+  Radio.Labels (Radio.Edge a b) k f ↔ Radio.Valid a b k f
+'Radio.graphIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.exactSpan {a b : Int} (ha : 0 < a) (hab : a < b) :
+  Radio.ReducedGood a b ∧ Radio.Exact a b 6 ∨ ¬Radio.ReducedGood a b ∧ Radio.Exact a b 7
+'Radio.exactSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.affineGrid {f : Int → Int → Int} (h : Radio.Grid f) :
+  ∃ s t, Radio.Slopes s t ∧ ∀ (i j : Int), f i j = (f 0 0 + s * i + t * j) % 7
+'Radio.affineGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.gridIff (f : Int → Int → Int) :
+  Radio.Grid f ↔ ∃ s t, Radio.Slopes s t ∧ ∀ (i j : Int), f i j = (f 0 0 + s * i + t * j) % 7
+'Radio.gridIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.crossAt {a b k : Int} {f : Int → Int} (h : Radio.Valid a b k f) (n : Int) :
+  Radio.Cross (f n) (f (n + a)) (f (n + b)) (f (n - a)) (f (n - b))
+'Radio.crossAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.liftGrid {a b : Int} {f : Int → Int} (h : Radio.Valid a b 6 f) : Radio.Grid fun i j => f (a * i + b * j)
+'Radio.liftGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.lineRigidity {a b : Int} {f : Int → Int} (hg : a.gcd b = 1) (h : Radio.Valid a b 6 f) :
+  ∃ m, m % 7 ≠ 0 ∧ Radio.Slopes (m * a % 7) (m * b % 7) ∧ ∀ (n : Int), f n = (f 0 + m * n) % 7
+'Radio.lineRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.cancelSeven {m x : Int} (hm : m % 7 ≠ 0) (he : m * x % 7 = 0) : x % 7 = 0
+'Radio.cancelSeven' depends on axioms: [propext, Quot.sound]
+Radio.lineFibers {a b : Int} {f : Int → Int} (hg : a.gcd b = 1) (h : Radio.Valid a b 6 f) (x y : Int) :
+  f x = f y ↔ x % 7 = y % 7
+'Radio.lineFibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.necessary {a b : Int} {f : Int → Int} (hg : a.gcd b = 1) (h : Radio.Valid a b 6 f) : Radio.Good a b
+'Radio.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.lowerSix {a b k : Int} {f : Int → Int} (hg : a.gcd b = 1) (h : Radio.Valid a b k f) : 6 ≤ k
+'Radio.lowerSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.Local.use7 {p : Nat → Bool} (h : Radio.Local.all7 p = true) {n : Nat} (hn : n ≤ 6) : p n = true
+'Radio.Local.use7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.Local.startAt {f : Int → Int → Int} (bound : ∀ (i j : Int), 0 ≤ f i j ∧ f i j ≤ 6) (i j : Int)
+  (hc : Radio.Cross (f i j) (f (i + 1) j) (f i (j + 1)) (f (i - 1) j) (f i (j - 1))) :
+  Radio.Local.AtFrame (fun x y => (f x y).toNat) Radio.Local.base i j
+'Radio.Local.startAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.Local.stepAt {g : Int → Int → Nat} {r s : Radio.Local.Rel} (bound : ∀ (i j : Int), g i j ≤ 6)
+  (pass : Radio.Local.transition r s = true) (i j : Int)
+  (h : ∀ (x y : Int), (x - i).natAbs + (y - j).natAbs ≤ 1 → Radio.Local.AtFrame g r x y) : Radio.Local.AtFrame g s i j
+'Radio.Local.stepAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.localLaw {f : Int → Int → Int} (h : Radio.Grid f) (i j : Int) :
+  (f (i + 1) j + f (i - 1) j) % 7 = (f i j + f i j) % 7 ∧
+    (f i (j + 1) + f i (j - 1)) % 7 = (f i j + f i j) % 7 ∧
+      (f i j + f (i + 1) (j + 1)) % 7 = (f (i + 1) j + f i (j + 1)) % 7 ∧
+        2 ≤ (f (i + 1) j - f i j) % 7 ∧
+          (f (i + 1) j - f i j) % 7 ≤ 5 ∧ 2 ≤ (f i (j + 1) - f i j) % 7 ∧ (f i (j + 1) - f i j) % 7 ≤ 5
+'Radio.localLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.timesPeriod {p : Int} {f : Int → Int} (h : Radio.Period p f) (k : Int) (hk : 0 ≤ k) : Radio.Period (k * p) f
+'Radio.timesPeriod' depends on axioms: [propext, Quot.sound]
+Radio.component {d x y : Int} {f : Int → Int} (h : Radio.Valid (d * x) (d * y) 6 f) (r : Int) :
+  Radio.Valid x y 6 fun n => f (r + d * n)
+'Radio.component' depends on axioms: [propext]
+Radio.componentFibers {d x y : Int} {f : Int → Int} (hg : x.gcd y = 1) (h : Radio.Valid (d * x) (d * y) 6 f)
+  (r i j : Int) : f (r + d * i) = f (r + d * j) ↔ i % 7 = j % 7
+'Radio.componentFibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.periodSpectrum {a b : Int} (ha : 0 < a) (hab : a < b) (p : Int) :
+  (∃ f, Radio.Labels (Radio.Edge a b) 6 f ∧ Radio.Period p f) ↔
+    Radio.ReducedGood a b ∧ p / ↑((↑(a.gcd b)).gcd p) % 7 = 0
+'Radio.periodSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.radiusFour {f : Int → Int → Int} (h : Radio.Patch 4 f) : Radio.Balanced f
+'Radio.radiusFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.radiusThree : Radio.Patch 3 Radio.counter ∧ ¬Radio.Balanced Radio.counter
+'Radio.radiusThree' depends on axioms: [propext, Quot.sound]
+Radio.dilation {a b d k : Int} (hd : 0 < d) : (∃ f, Radio.Valid (d * a) (d * b) k f) ↔ ∃ f, Radio.Valid a b k f
+'Radio.dilation' depends on axioms: [propext, Quot.sound]
+Radio.primitive {a b : Int} (ha : 0 < a) (hab : a < b) :
+  ∃ d x y, d = ↑(a.gcd b) ∧ 0 < d ∧ 0 < x ∧ x < y ∧ x.gcd y = 1 ∧ a = d * x ∧ b = d * y
+'Radio.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.linearSix {a b : Int} (h : Radio.Good a b) : ∃ m, Radio.Valid a b 6 fun n => m * n % 7
+'Radio.linearSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.upperSix {a b : Int} (h : Radio.Good a b) : ∃ f, Radio.Valid a b 6 f
+'Radio.upperSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.roundedSeven {a b : Int} (ha : 0 < a) (hab : a < b) (hg : a.gcd b = 1) :
+  ∃ d k, 0 < d ∧ d ≤ 2 * b ∧ Radio.Valid a b 7 (Radio.Seven.label d k)
+'Radio.roundedSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.upperSeven {a b : Int} (ha : 0 < a) (hab : a < b) (hg : a.gcd b = 1) : ∃ f, Radio.Valid a b 7 f
+'Radio.upperSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radio.Local.pass1 : Radio.Local.transition Radio.Local.base Radio.Local.r1 = true
+'Radio.Local.pass1' does not depend on any axioms
+Radio.Local.pass2 : Radio.Local.transition Radio.Local.r1 Radio.Local.r2 = true
+'Radio.Local.pass2' does not depend on any axioms
+Radio.Local.pass3 : Radio.Local.transition Radio.Local.r2 Radio.Local.r3 = true
+'Radio.Local.pass3' does not depend on any axioms
+Radio.Local.pass4 : Radio.Local.finish Radio.Local.r3 = true
+'Radio.Local.pass4' does not depend on any axioms
+Radio.shortOptimal {a b : Int} (ha : 0 < a) (hab : a < b) :
+  ∃ k p f, Radio.Exact a b k ∧ 0 < p ∧ p ≤ 16 * b ∧ Radio.Labels (Radio.Edge a b) k f ∧ Radio.Period p f
+'Radio.shortOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

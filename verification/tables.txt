@@ -1,0 +1,6 @@
+$ python tables.py
+Reproduced r1
+Reproduced r2
+Reproduced r3
+PASS mask regeneration and slope cross-check
+exit 0

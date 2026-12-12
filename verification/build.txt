@@ -1,0 +1,23 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+$ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+exit 0
+$ lake build
+✔ [2/30] Built Radio.Defs (7.7s)
+✔ [4/30] Built Radio.Tables (11s)
+✔ [6/30] Built Radio.Scale (11s)
+✔ [8/30] Built Radio.Bezout (11s)
+✔ [10/30] Built Radio.Seven (11s)
+✔ [12/30] Built Radio.Local (23s)
+✔ [14/30] Built Radio.Grid (6.4s)
+✔ [16/30] Built Radio.Line (14s)
+✔ [18/30] Built Radio.Cover (14s)
+✔ [20/30] Built Radio.Radius (14s)
+✔ [22/30] Built Radio.Exact (5.7s)
+✔ [24/30] Built Radio.Periods (6.6s)
+✔ [26/30] Built Radio.Cyclic (2.6s)
+✔ [28/30] Built Radio (2.5s)
+Build completed successfully (30 jobs).
+exit 0

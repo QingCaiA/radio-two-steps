@@ -1,5 +1,7 @@
 # Two distances, two possible spans
 
+**Literature update · 24 December 2026.** The width-four strip in [Klavžar and Vesel, proof of Theorem 4(iii)](https://users.fmf.uni-lj.si/klavzar/preprints/vesel-dam-2003.pdf#page=9) yields a short route to the span-six obstruction. A supplementary enumeration here repeatedly removes states with no incoming or no outgoing edge. Of 1,248 states and 912 edges, 56 states and 56 edges remain, all on the affine seven-cycles. This additional check excludes transitions between cycles on a bi-infinite strip. The uniform span-seven construction and finite-radius results require separate arguments.
+
 **An exact classification of radio 2-labelings on the integers.** Lean 4.36.0, standard library only. [中文说明](RESULTS.zh-CN.md) · [Proof and statement map](PROOF.md) · [Priority review](PRIORITY.md) · [Kernel record](verification/replay.txt)
 
 Join two integers when their absolute difference is $a$ or $b$, with $0<a<b$. An $L(2,1)$-labeling assigns nonnegative integers, with a gap of at least two across an edge and unequal labels at graph distance two. Its minimum possible span is $\lambda$. Set

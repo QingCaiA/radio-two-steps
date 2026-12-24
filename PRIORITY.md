@@ -1,5 +1,7 @@
 # Provenance, scope and priority review
 
+**Literature update · 24 December 2026.** The width-four strip in [Klavžar and Vesel, proof of Theorem 4(iii)](https://users.fmf.uni-lj.si/klavzar/preprints/vesel-dam-2003.pdf#page=9) yields a short route to the span-six obstruction. A supplementary enumeration here repeatedly removes states with no incoming or no outgoing edge. Of 1,248 states and 912 edges, 56 states and 56 edges remain, all on the affine seven-cycles. This additional check excludes transitions between cycles on a bi-infinite strip. The uniform span-seven construction and finite-radius results require separate arguments.
+
 Review date **2026-12-12**. Searches were repeated after completing the formal proofs. The exact classification is verified in Lean. Historical priority remains provisional.
 
 ## Why this problem

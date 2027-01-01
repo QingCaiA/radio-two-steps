@@ -1,8 +1,8 @@
-# Two distances, two possible spans
+# Minimum L(2,1) spans for integer distance graphs with two steps
 
-**Literature update · 24 December 2026.** The width-four strip in [Klavžar and Vesel, proof of Theorem 4(iii)](https://users.fmf.uni-lj.si/klavzar/preprints/vesel-dam-2003.pdf#page=9) yields a short route to the span-six obstruction. A supplementary enumeration here repeatedly removes states with no incoming or no outgoing edge. Of 1,248 states and 912 edges, 56 states and 56 edges remain, all on the affine seven-cycles. This additional check excludes transitions between cycles on a bi-infinite strip. The uniform span-seven construction and finite-radius results require separate arguments.
+The minimum span is six or seven for every pair of distinct positive integer steps. After division by their greatest common divisor, the steps and their sum and difference determine the answer modulo seven.
 
-**An exact classification of radio 2-labelings on the integers.** Lean 4.36.0, standard library only. [中文说明](RESULTS.zh-CN.md) · [Proof and statement map](PROOF.md) · [Priority review](PRIORITY.md) · [Kernel record](verification/replay.txt)
+Lean 4.36.0, standard library only. [中文说明](RESULTS.zh-CN.md) · [Proof and statement map](PROOF.md) · [Priority review](PRIORITY.md) · [Kernel record](verification/replay.txt)
 
 Join two integers when their absolute difference is $a$ or $b$, with $0<a<b$. An $L(2,1)$-labeling assigns nonnegative integers, with a gap of at least two across an edge and unequal labels at graph distance two. Its minimum possible span is $\lambda$. Set
 
@@ -21,6 +21,8 @@ $$
 $$
 
 Span six uses the palette $0,\ldots,6$. The theorem proves attainability and rules out every smaller palette. The normalization matters, including when $7$ divides the gcd.
+
+**Literature update · 24 December 2026.** The width-four strip in [Klavžar and Vesel, proof of Theorem 4(iii)](https://users.fmf.uni-lj.si/klavzar/preprints/vesel-dam-2003.pdf#page=9) yields a short route to the span-six obstruction. A supplementary enumeration here repeatedly removes states with no incoming or no outgoing edge. Of 1,248 states and 912 edges, 56 states and 56 edges remain, all on the affine seven-cycles. This additional check excludes transitions between cycles on a bi-infinite strip. The uniform span-seven construction and finite-radius results require separate arguments.
 
 The sufficient condition for six appears in [Lam, Wang and Gu, Corollary 4.2](https://www.academia.edu/116835377/L_2_1_labellings_of_integer_distance_graphs). Here a rigidity argument supplies necessity. A separate rounded construction gives the uniform ceiling of seven. The two arguments together settle the value for every pair. This is a classification problem studied in print at least since [Tao, Gu and Xu (2005)](https://api.zbmath.org/v1/document/5026914). The search found no earlier full formula. Some parts are very close to earlier strip computations. No global priority or peer-review claim is made.
 
